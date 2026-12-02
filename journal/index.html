@@ -1,1 +1,55 @@
 
+---
+layout: default
+title: The Journal
+description: Read articles, stories, opinions and educational perspectives by Keith.
+permalink: /journal/
+---
+
+<section>
+  <p style="color:#9b7840;text-transform:uppercase;letter-spacing:2px;font-size:13px;">
+    INDEPENDENT WRITING BY KEITH
+  </p>
+
+  <h1>Ideas. Stories. Perspectives.</h1>
+
+  <p style="font-size:19px;color:#666;">
+    A space to write, question, learn and share thoughts
+    about politics, education, society and life.
+  </p>
+
+  <hr style="margin:35px 0;border:0;border-top:1px solid #eee;">
+
+  <h2>Latest Articles</h2>
+
+  {% assign articles = site.posts %}
+
+  {% if articles.size > 0 %}
+    {% for post in articles %}
+      <article style="padding:25px 0;border-bottom:1px solid #eee;">
+        <p style="color:#9b7840;font-size:12px;text-transform:uppercase;">
+          {{ post.category | escape }}
+        </p>
+
+        <h2 style="margin:5px 0;">
+          <a href="{{ post.url | relative_url }}"
+             style="color:#202a38;text-decoration:none;">
+            {{ post.title | escape }}
+          </a>
+        </h2>
+
+        <p style="color:#888;font-size:13px;">
+          {{ post.date | date: "%B %d, %Y" }}
+          · By {{ post.author | default: "Arun Rajput" | escape }}
+        </p>
+
+        <p>{{ post.description | default: post.excerpt | strip_html | truncate: 180 }}</p>
+
+        <a href="{{ post.url | relative_url }}">Read article →</a>
+      </article>
+    {% endfor %}
+  {% else %}
+    <p>Your first article is coming soon.</p>
+  {% endif %}
+</section>
+
