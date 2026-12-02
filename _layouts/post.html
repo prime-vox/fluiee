@@ -1,1 +1,42 @@
 
+---
+layout: default
+---
+
+<article>
+  <p style="color:#9b7840;font-family:Arial,sans-serif;font-size:13px;text-transform:uppercase;letter-spacing:2px;">
+    {{ page.category | escape }}
+  </p>
+
+  <h1>{{ page.title | escape }}</h1>
+
+  <p style="color:#777;font-family:Arial,sans-serif;font-size:14px;">
+    By {{ page.author | default: site.author | default: "Keith" | escape }}
+    {% if page.date %}
+      · {{ page.date | date: "%B %d, %Y" }}
+    {% endif %}
+    {% if page.reading_time %}
+      · {{ page.reading_time }} min read
+    {% endif %}
+  </p>
+
+  {% if page.description %}
+    <p style="font-size:20px;color:#666;">
+      {{ page.description | escape }}
+    </p>
+  {% endif %}
+
+  <hr style="border:0;border-top:1px solid #eee;margin:30px 0;">
+
+  <div class="article-content">
+    {{ content }}
+  </div>
+
+  <hr style="border:0;border-top:1px solid #eee;margin:35px 0;">
+
+  <p style="font-size:15px;color:#777;">
+    Written by {{ page.author | default: "Keith" | escape }}.
+    Published on The Journal by Fluie.
+  </p>
+</article>
+
