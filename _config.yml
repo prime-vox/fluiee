@@ -1,1 +1,13 @@
 
+title: The Journal by Fluie
+description: Independent articles, stories, education, politics and perspectives by keith.
+url: https://fluie.online
+baseurl: ""
+
+markdown: kramdown
+permalink: /journal/:title/
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+  
